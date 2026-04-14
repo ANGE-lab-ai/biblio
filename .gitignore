@@ -1,0 +1,15 @@
+# Système — ne jamais committer
+.env
+*.log
+
+# Uploads utilisateurs
+public/uploads/couvertures/*
+public/uploads/avatars/*
+public/uploads/fichiers/*
+!public/uploads/couvertures/.gitkeep
+!public/uploads/avatars/.gitkeep
+!public/uploads/fichiers/.gitkeep
+
+# Logs
+logs/*
+!logs/.gitkeep

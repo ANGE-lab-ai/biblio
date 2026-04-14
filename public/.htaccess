@@ -1,0 +1,24 @@
+Options -Indexes
+Options -MultiViews
+
+RewriteEngine On
+
+# Autoriser les fichiers et dossiers réels (assets, uploads…)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Tout le reste → index.php
+RewriteRule ^ index.php [QSA,L]
+
+# Sécurité : bloquer l'accès aux fichiers sensibles
+<FilesMatch "\.(env|log|sql|sh|bak|cfg)$">
+    Require all denied
+</FilesMatch>
+
+# En-têtes de sécurité
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

@@ -1,0 +1,2 @@
+# Interdire tout accès direct aux fichiers de ce dossier
+Deny from all
